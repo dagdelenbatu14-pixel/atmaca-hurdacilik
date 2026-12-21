@@ -20,7 +20,7 @@ tabs.forEach((t, i) => {
     ac(tabs[(n + tabs.length) % tabs.length], true);
   });
 });
-ac(tabs[0]);
+if (tabs[0]) ac(tabs[0]);
 
 // Kasalar: fotoğraftaki etikete dokununca o metal açılır
 const etiket = $$('.tag');
@@ -30,7 +30,7 @@ const sec = b => etiket.forEach(x => {
   document.getElementById(x.dataset.m).hidden = !on;
 });
 etiket.forEach(b => b.addEventListener('click', () => sec(b)));
-sec(etiket[0]);
+if (etiket[0]) sec(etiket[0]);
 
 // Mesaj hazırlama
 const form = document.querySelector('.build form');
@@ -71,4 +71,4 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   const a = document.querySelector(`.top nav a[href="#${e.target.id}"]`);
   e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
 }), { rootMargin: '-45% 0px -55%' });
-$$('.top nav a').forEach(a => io.observe(document.querySelector(a.hash)));
+$$('.top nav a[href^="#"]').forEach(a => io.observe(document.querySelector(a.hash)));

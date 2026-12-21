@@ -145,9 +145,9 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
 /* harita */
 .map-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s7); align-items: center; }
 .map-g .lead { margin: var(--s5) 0; color: var(--muted); }
-.map-g address { font-style: normal; font-weight: 700; font-size: 1.25rem; line-height: 1.4; margin-bottom: var(--s4); }
+.map-g address { font-style: normal; color: var(--muted); margin-block: var(--s5) var(--s3); }
 .places { margin-top: var(--s5); columns: 2; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s4); font-weight: 600; }
-.places li { padding: var(--s1) 0; }
+.places a { display: block; padding: var(--s2) 0; }
 .map { position: relative; background: var(--sea); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .map svg { display: block; width: 100%; height: auto; }
 .land { fill: var(--lime); stroke: var(--line); stroke-width: 1; }
@@ -155,8 +155,22 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
 .y { transition: opacity 180ms; }
 .map-g.sec-var .y:not(.on) { opacity: 0.28; }
 .places li { width: fit-content; }
-.map text { font: 600 13px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--lime); stroke-width: 3px; }
-.map .big { font-size: 21px; font-weight: 800; }
+.map a { text-decoration: none; }
+.map text { font: 600 21px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--lime); stroke-width: 5px; }
+.map .big { font-size: 28px; font-weight: 800; }
+.map a:hover text { text-decoration: underline; }
+.map-b text { font-size: 10px; stroke-width: 2.5px; }
+.map-b .big { font-size: 15px; }
+.genis text { font-size: 18px; stroke-width: 4px; }
+.genis .big { font-size: 28px; }
+
+/* bölge sayfaları */
+.bolge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
+.bolge img { border-radius: var(--r); aspect-ratio: 4 / 3; object-fit: cover; }
+.bolge h2 { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); margin-bottom: var(--s5); }
+.bolge h3 { font-size: 1.1875rem; }
+.bolge .is { padding-block: var(--s4); border-top: 1px solid var(--line); }
+.bolge .is p { margin-top: var(--s1); color: var(--muted); max-width: 56ch; }
 
 /* sorular */
 .faq-sec { background: var(--stone); }
@@ -181,7 +195,7 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
 @media (max-width: 1020px) { .top nav { display: none; } }
 @media (max-width: 860px) {
   :root { --s9: 80px; --s8: 64px; --s7: 32px; }
-  .hero, .cut, .panel, .head, .map-g, .faq, .works, .crate-g, .build, .steps .wrap, .steps ol { grid-template-columns: minmax(0, 1fr); }
+  .hero, .cut, .panel, .head, .map-g, .faq, .works, .crate-g, .build, .bolge, .steps .wrap, .steps ol { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
   .hero-t { padding: var(--s5) var(--gutter) var(--s5); gap: var(--s4); }
   .hero-p { order: 0; }
@@ -200,6 +214,13 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
   .tag { padding: var(--s1) var(--s2); font-size: 0.9375rem; }
   .crate-g { gap: var(--s5); }
   .metals { min-height: 164px; }
+  .map text { font-size: 36px; stroke-width: 8px; }
+  .map .big { font-size: 42px; }
+  .map .az text { display: none; }
+  .map-b text { font-size: 12px; stroke-width: 3px; }
+  .map-b .big { font-size: 17px; }
+  .genis text { font-size: 22px; stroke-width: 5px; }
+  .genis .big { font-size: 32px; }
   .mbar { inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--slate); padding-bottom: env(safe-area-inset-bottom); }
   .mbar a, .mbar .btn-tel { display: flex; min-height: 58px; padding-inline: var(--s2); border-radius: 0; white-space: nowrap; }
   .end { padding-bottom: 96px; }
