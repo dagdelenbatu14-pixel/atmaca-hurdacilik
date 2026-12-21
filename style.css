@@ -108,7 +108,8 @@ h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 700; font-stretch: 108%
 .map-sec { background: var(--stone); }
 .map-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s7); align-items: center; }
 .map-g .lead { margin: var(--s5) 0; color: var(--muted); }
-.places { columns: 2; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s4); font-weight: 600; }
+.map-g address { font-style: normal; font-weight: 700; font-size: 1.25rem; line-height: 1.4; margin-bottom: var(--s4); }
+.places { margin-top: var(--s5); columns: 2; column-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s4); font-weight: 600; }
 .places li { padding: var(--s1) 0; }
 .map { position: relative; background: var(--sea); border-radius: var(--r); overflow: hidden; }
 .map svg { display: block; width: 100%; height: auto; }
