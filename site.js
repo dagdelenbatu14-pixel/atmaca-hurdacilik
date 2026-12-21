@@ -31,3 +31,44 @@ const sec = b => etiket.forEach(x => {
 });
 etiket.forEach(b => b.addEventListener('click', () => sec(b)));
 sec(etiket[0]);
+
+// Mesaj hazırlama
+const form = document.querySelector('.build form');
+const mesaj = d => {
+  const ne = d.getAll('ne'), bilmiyor = ne.includes('Ne olduğunu bilmiyorum');
+  const adlar = ne.filter(x => x !== 'Ne olduğunu bilmiyorum').map(x => x.replace(', ', ' ve ').toLocaleLowerCase('tr'));
+  const yer = d.get('nerede'), kadar = d.get('kadar');
+  return [
+    adlar.length ? `Merhaba, elimde hurda var: ${adlar.join(', ')}.` : 'Merhaba, elimde hurda var.',
+    bilmiyor && (adlar.length ? 'Bir kısmının ne olduğunu bilmiyorum.' : 'Ne olduğunu bilmiyorum.'),
+    kadar && `Miktarı ${kadar}.`,
+    yer && yer !== '-' && `Yeri: ${yer}.`,
+    'Fotoğrafını gönderiyorum.',
+  ].filter(Boolean).join(' ');
+};
+const yaz = () => {
+  const m = mesaj(new FormData(form));
+  document.getElementById('onizle').textContent = m;
+  document.getElementById('gonder').href = 'https://wa.me/905451573551?text=' + encodeURIComponent(m);
+};
+form.addEventListener('change', yaz);
+form.addEventListener('submit', e => e.preventDefault());
+yaz();
+
+// Haritada listeden seçilen yeri öne çıkar
+const harita = document.querySelector('.map-g');
+const vurgu = ad => {
+  harita.classList.toggle('sec-var', !!ad);
+  $$('.y', harita).forEach(g => g.classList.toggle('on', g.dataset.y === ad));
+};
+$$('.places li').forEach(li => {
+  li.addEventListener('pointerenter', () => vurgu(li.dataset.y));
+  li.addEventListener('pointerleave', () => vurgu());
+});
+
+// Menüde bulunulan bölüm
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const a = document.querySelector(`.top nav a[href="#${e.target.id}"]`);
+  e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -55%' });
+$$('.top nav a').forEach(a => io.observe(document.querySelector(a.hash)));
