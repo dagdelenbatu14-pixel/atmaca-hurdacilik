@@ -36,12 +36,10 @@ h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 700; font-stretch: 108%
 .btn:active, .chip:active, .tag:active { scale: 0.97; }
 .ikonlar { position: absolute; }
 .i { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; margin-right: 0.55em; }
-.btn-y { background: var(--yellow); color: var(--ink); font-variant-numeric: tabular-nums; }
-.btn-l { border-color: var(--slate-line); color: var(--on-slate); }
-.btn-d { background: var(--slate); color: var(--on-slate); }
+.btn-y { background: var(--yellow); color: var(--ink); font-variant-numeric: tabular-nums; --son: var(--yellow-2); --isik: var(--yellow); }
 .btn-tel { background: var(--red); color: var(--on-slate); font-variant-numeric: tabular-nums; --son: var(--red-2); --isik: var(--red); }
 .btn-wa { background: var(--green); color: var(--ink); --son: var(--green-2); --isik: var(--green); }
-@media (hover: hover) { .btn-y:hover { background: var(--yellow-2); } .btn-l:hover { border-color: var(--on-slate); } .btn-d:hover { background: var(--slate-2); } .btn-tel:hover { background: var(--red-2); } .btn-wa:hover { background: var(--green-2); } }
+@media (hover: hover) { .btn-y:hover { background: var(--yellow-2); } .btn-tel:hover { background: var(--red-2); } .btn-wa:hover { background: var(--green-2); } }
 
 /* üst */
 .top { position: sticky; top: 0; z-index: 20; background: var(--slate); color: var(--on-slate); }
@@ -175,7 +173,10 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
 .end { background: var(--slate); color: var(--on-slate); padding-block: var(--s8) var(--s6); }
 .end .big-tel { display: block; width: fit-content; max-width: 100%; margin: var(--s4) 0 var(--s5); font-size: clamp(2.6rem, 10.2vw, 9.5rem); line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -0.045em; color: var(--yellow); text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .foot { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--slate-line); color: var(--on-slate-2); font-size: 0.9375rem; }
-.mbar { display: none; }
+.mbar { position: fixed; right: var(--s5); bottom: var(--s5); z-index: 30; }
+.mbar a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding-inline: var(--s5); border-radius: var(--r); font-weight: 700; font-size: 1.0625rem; text-decoration: none; }
+.mbar .btn-tel { display: none; }
+@media (min-width: 861px) { .mbar :focus-visible { outline-color: var(--ink); } .end { padding-bottom: 104px; } }
 
 @media (max-width: 1020px) { .top nav { display: none; } }
 @media (max-width: 860px) {
@@ -199,10 +200,8 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
   .tag { padding: var(--s1) var(--s2); font-size: 0.9375rem; }
   .crate-g { gap: var(--s5); }
   .metals { min-height: 164px; }
-  .mbar { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; background: var(--slate); padding-bottom: env(safe-area-inset-bottom); }
-  .mbar a { display: flex; align-items: center; justify-content: center; min-height: 58px; font-weight: 700; font-size: 1.125rem; text-decoration: none; color: var(--on-slate); }
-  .mbar a:first-child { background: var(--red); }
-  .mbar a:last-child { background: var(--green); color: var(--ink); }
+  .mbar { inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--slate); padding-bottom: env(safe-area-inset-bottom); }
+  .mbar a, .mbar .btn-tel { display: flex; min-height: 58px; padding-inline: var(--s2); border-radius: 0; white-space: nowrap; }
   .end { padding-bottom: 96px; }
 }
 @media (max-width: 400px) { .top .btn { display: none; } }
@@ -214,9 +213,9 @@ select { font: inherit; font-weight: 600; color: var(--ink); background: var(--l
   .hero-t > :nth-child(3) { animation-delay: 140ms; }
   .hero-p img { animation: otur 1400ms var(--ease) backwards; }
   /* sırayla yanıp söner: saniyede birden az, ışığa duyarlılar için güvenli */
-  .yan { animation: yan 1.4s ease-in-out infinite; }
-  .yan.btn-wa { animation-delay: -0.7s; }
-  .yan:hover, .yan:focus-visible { animation-play-state: paused; }
+  .btn, .mbar a { animation: yan 1.4s ease-in-out infinite; }
+  .btn-wa.btn-wa { animation-delay: -0.7s; }
+  .btn:hover, .btn:focus-visible, .mbar a:hover, .mbar a:focus-visible { animation-play-state: paused; }
   @keyframes yan {
     0%, 100% { background-color: var(--isik); box-shadow: 0 0 0 5px color-mix(in oklch, var(--isik) 45%, transparent), 0 0 30px 4px var(--isik); }
     50% { background-color: var(--son); box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent; }
