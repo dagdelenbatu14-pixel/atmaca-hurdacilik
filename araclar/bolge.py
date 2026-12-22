@@ -5,7 +5,7 @@ import json, pathlib, re
 from urllib.parse import quote
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-ADRES = 'https://dagdelenbatu14-pixel.github.io/atmaca-hurdacilik/'
+ADRES = 'https://bodrumhurdaciatmaca.com/'
 X = (KOK / 'index.html').read_text()
 
 # Boylam, enlem: OpenStreetMap
