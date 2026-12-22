@@ -1,3 +1,19 @@
+// Google Ads etiketi: telefona / WhatsApp'a dokunma dönüşümleri
+const GTAG_ID = 'AW-18649979860';
+const DONUSUM = { tel: 'nTcxCJnui9IdENS3gL1F', whatsapp: 'RYo2CJzui9IdENS3gL1F' };
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+{
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID;
+  document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', GTAG_ID);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+  if (a) gtag('event', 'conversion', { send_to: GTAG_ID + '/' + DONUSUM[a.href.startsWith('tel:') ? 'tel' : 'whatsapp'] });
+});
+
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 
 // Sekmeler
