@@ -198,7 +198,10 @@ def sayfa(b):
 <meta property="og:description" content="{b['giris']}">
 <meta property="og:image" content="{ADRES}img/og.jpg">
 <meta property="og:url" content="{url}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="img/favicon.svg{surum}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/Archivo-latin.woff2" crossorigin>
 <link rel="stylesheet" href="style.css{surum}">
 <script>document.documentElement.classList.add('js')</script>
